@@ -56,6 +56,11 @@ const emptySiteContent: SiteContent = {
     instagramUrl: "",
     email: "",
   },
+  seo: {
+    title: "",
+    description: "",
+    image: "",
+  },
 };
 
 const SiteContentContext = createContext<SiteContentContextValue>({

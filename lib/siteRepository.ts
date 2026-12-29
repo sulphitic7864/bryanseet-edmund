@@ -85,6 +85,20 @@ export function siteContentFromFirestore(value: unknown): SiteContent {
       email:
         typeof raw.contact?.email === "string" ? raw.contact.email : "",
     },
+    seo: {
+      title:
+        typeof raw.seo?.title === "string"
+          ? raw.seo.title
+          : defaultSiteContent.seo.title,
+      description:
+        typeof raw.seo?.description === "string"
+          ? raw.seo.description
+          : defaultSiteContent.seo.description,
+      image:
+        typeof raw.seo?.image === "string"
+          ? raw.seo.image
+          : defaultSiteContent.seo.image,
+    },
   };
 }
 

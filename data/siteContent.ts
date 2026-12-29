@@ -55,6 +55,12 @@ export type ContactInfo = {
   email: string;
 };
 
+export type SeoMetadata = {
+  title: string;
+  description: string;
+  image: string;
+};
+
 export type SiteContent = {
   name: string;
   role: string;
@@ -71,6 +77,7 @@ export type SiteContent = {
   media: MediaItem[];
   testimonials: TestimonialItem[];
   contact: ContactInfo;
+  seo: SeoMetadata;
 };
 
 /**
@@ -197,6 +204,12 @@ export const defaultSiteContent: SiteContent = {
     whatsappNumber: "6597208319",
     instagramUrl: "",
     email: "",
+  },
+  seo: {
+    title: "Edmund Chong | Prudential Wealth Manager",
+    description:
+      "Edmund Chong is a Prudential Wealth Manager focused on long-term financial planning, protection, and client relationships.",
+    image: "/images/profile.jpeg",
   },
 };
 

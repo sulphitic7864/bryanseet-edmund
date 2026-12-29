@@ -29,6 +29,7 @@ import { useAdminSession } from "@/lib/useAdminSession";
 
 const tabs = [
   ["general", "General"],
+  ["seo", "SEO & Link Preview"],
   ["about", "About"],
   ["stats", "Stats"],
   ["credentials", "Credentials"],
@@ -176,6 +177,15 @@ export default function AdminDashboard() {
     setNotice("");
   }
 
+  function patchSeo(key: keyof SiteContent["seo"], value: string) {
+    setDraft((current) => ({
+      ...current,
+      seo: { ...current.seo, [key]: value },
+    }));
+    setDirty(true);
+    setNotice("");
+  }
+
   async function save() {
     setError("");
     setNotice("");
@@ -266,6 +276,65 @@ export default function AdminDashboard() {
                 <div className="md:col-span-2 grid gap-3">
                   <Field label="Portrait URL" value={draft.portrait} onChange={(value) => patch("portrait", value)} placeholder="https://... or /images/profile.jpeg" />
                   {draft.portrait && <img src={draft.portrait} alt="Portrait preview" className="h-44 w-36 rounded-2xl object-cover" />}
+                </div>
+              </div>
+            </Card>
+          )}
+
+          {activeTab === "seo" && (
+            <Card
+              title="SEO & Link Preview"
+              text="Set the title, description, and image shown by search engines and when your website is shared in messages or social media."
+            >
+              <div className="grid gap-6 lg:grid-cols-2">
+                <div className="grid content-start gap-5">
+                  <Field
+                    label="SEO and link title"
+                    value={draft.seo.title}
+                    onChange={(value) => patchSeo("title", value)}
+                    placeholder="Edmund Chong | Prudential Wealth Manager"
+                  />
+                  <TextArea
+                    label="SEO and link description"
+                    value={draft.seo.description}
+                    onChange={(value) => patchSeo("description", value)}
+                    rows={4}
+                    placeholder="A short summary of your website..."
+                  />
+                  <Field
+                    label="Link preview image URL"
+                    value={draft.seo.image}
+                    onChange={(value) => patchSeo("image", value)}
+                    placeholder="https://... or /images/profile.jpeg"
+                    type="url"
+                  />
+                  <p className="-mt-3 text-xs leading-5 text-neutral-500">
+                    Use a public image URL. The preview image is shared with search engines and link-preview services.
+                  </p>
+                </div>
+                <div className="self-start overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-950">
+                  <div className="border-b border-neutral-200 bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900">
+                    {draft.seo.image ? (
+                      <img
+                        src={draft.seo.image}
+                        alt="Link preview"
+                        className="aspect-[1.91/1] w-full object-cover"
+                      />
+                    ) : (
+                      <div className="grid aspect-[1.91/1] place-items-center text-sm text-neutral-500">
+                        Add an image URL to preview it here
+                      </div>
+                    )}
+                  </div>
+                  <div className="grid gap-1 p-4">
+                    <div className="text-xs uppercase text-neutral-500">edmundckj.com</div>
+                    <div className="line-clamp-2 font-bold">
+                      {draft.seo.title || "Your link title"}
+                    </div>
+                    <div className="line-clamp-2 text-sm leading-5 text-neutral-500">
+                      {draft.seo.description || "Your link description"}
+                    </div>
+                  </div>
                 </div>
               </div>
             </Card>
